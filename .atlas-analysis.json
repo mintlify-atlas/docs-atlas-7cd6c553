@@ -1,0 +1,81 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "JS Beautify",
+  "projectDescription": "A multi-language code beautifier for JavaScript, CSS, and HTML available as a Node.js library, CLI tool, Python package, and web browser library.",
+  "theme": "mint",
+  "primaryColor": "#fbc826",
+  "lightColor": "#04c754",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Usage",
+            "pages": [
+              "usage/node-library",
+              "usage/cli",
+              "usage/python",
+              "usage/web-browser"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/options",
+              "configuration/jsbeautifyrc",
+              "configuration/editorconfig",
+              "configuration/language-overrides"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/javascript-beautifier",
+              "guides/css-beautifier",
+              "guides/html-beautifier",
+              "guides/directives"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "changelog",
+              "contributing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "JavaScript beautification with extensive formatting options",
+    "CSS beautification with rule and selector formatting",
+    "HTML beautification with attribute wrapping and indentation control",
+    "Available as Node.js library, CLI tool, Python package, and web library",
+    "EditorConfig integration for project-consistent formatting",
+    ".jsbeautifyrc config file support with language-specific overrides",
+    "Directives for inline ignore/preserve sections",
+    "Supports templating languages (Django, ERB, Handlebars, PHP, Smarty, Angular)"
+  ],
+  "publicApiSurface": [
+    "js_beautify(code, options) / beautify.js(code, options)",
+    "css_beautify(code, options) / beautify.css(code, options)",
+    "html_beautify(code, options) / beautify.html(code, options)",
+    "jsbeautifier.beautify(code) [Python]",
+    "jsbeautifier.beautify_file(path) [Python]",
+    "jsbeautifier.default_options() [Python]",
+    "js-beautify CLI",
+    "css-beautify CLI",
+    "html-beautify CLI"
+  ]
+}
