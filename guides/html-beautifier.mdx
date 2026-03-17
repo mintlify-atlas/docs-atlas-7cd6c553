@@ -1,0 +1,316 @@
+---
+title: "HTML beautifier"
+description: "Format HTML with beautify.html(). Options for indentation, attribute wrapping, inline elements, and templating."
+keywords: ["html", "beautifier", "html-beautify", "indent", "wrap-attributes", "inline"]
+---
+
+The HTML beautifier reformats HTML source code. It handles embedded JavaScript and CSS by delegating to the respective beautifiers, and supports several templating language syntaxes.
+
+## Function signature
+
+```javascript
+beautify.html(code, options)
+```
+
+| Parameter | Type | Description |
+| --------- | ------ | -------------------------------------------- |
+| `code` | string | The HTML source code to beautify. |
+| `options` | object | Optional. An object containing any of the options described below. |
+
+**Returns:** A formatted string.
+
+```javascript
+import beautify from 'js-beautify';
+
+const result = beautify.html('<div><p>Hello</p></div>', { indent_size: 2 });
+// <div>
+//   <p>Hello</p>
+// </div>
+```
+
+## CLI command
+
+When installed globally, use the `html-beautify` command:
+
+```bash
+html-beautify index.html
+
+# Write output in-place
+html-beautify --replace index.html
+
+# Wrap attributes
+html-beautify --wrap-attributes force-aligned index.html
+```
+
+You can also use `js-beautify --html` as an equivalent.
+
+---
+
+## Indentation
+
+### `indent_size`
+
+**Default:** `4`
+
+Number of spaces (or units when using tabs) per indentation level.
+
+### `indent_inner_html`
+
+**Default:** `false`
+
+When `true`, the contents of `<head>` and `<body>` are indented one level. By default these sections are not indented.
+
+```html
+<!-- indent_inner_html: false (default) -->
+<html>
+<head>
+    <title>Page</title>
+</head>
+<body>
+    <p>Hello</p>
+</body>
+</html>
+
+<!-- indent_inner_html: true -->
+<html>
+    <head>
+        <title>Page</title>
+    </head>
+    <body>
+        <p>Hello</p>
+    </body>
+</html>
+```
+
+### `indent_scripts`
+
+**Default:** `"normal"`
+
+Controls indentation of content inside `<script>` tags.
+
+| Value | Behavior |
+| ---------- | -------------------------------------------------------- |
+| `normal` | Script content is indented one level relative to the `<script>` tag. |
+| `keep` | Script content indentation is relative to the `<script>` tag's own indentation level in the page. |
+| `separate` | Script content starts at the first column, ignoring surrounding HTML indentation. |
+
+---
+
+## Wrapping
+
+### `wrap_line_length`
+
+**Default:** `250`
+
+Maximum characters per line before the formatter inserts a line break. Set to `0` to disable.
+
+### `wrap_attributes`
+
+**Default:** `"auto"`
+
+Controls how HTML tag attributes are wrapped when a tag has multiple attributes.
+
+<Tabs>
+  <Tab title="auto">
+    Attributes are wrapped only when the line length exceeds `wrap_line_length`.
+
+    ```html
+    <div class="foo" id="bar" data-value="baz"></div>
+    ```
+  </Tab>
+  <Tab title="force">
+    Every attribute after the first is placed on its own line, indented by `wrap_attributes_indent_size`.
+
+    ```html
+    <div class="foo"
+        id="bar"
+        data-value="baz"></div>
+    ```
+  </Tab>
+  <Tab title="force-aligned">
+    Every attribute after the first is placed on its own line, aligned vertically with the first attribute.
+
+    ```html
+    <div class="foo"
+         id="bar"
+         data-value="baz"></div>
+    ```
+  </Tab>
+  <Tab title="force-expand-multiline">
+    Every attribute after the first is placed on its own line, and the closing `>` is placed on a new line.
+
+    ```html
+    <div
+        class="foo"
+        id="bar"
+        data-value="baz"
+    ></div>
+    ```
+  </Tab>
+  <Tab title="aligned-multiple">
+    Attributes are aligned across multiple lines when they exceed `wrap_line_length`.
+
+    ```html
+    <div class="foo" id="bar"
+         data-value="baz" data-other="qux"></div>
+    ```
+  </Tab>
+  <Tab title="preserve">
+    Attribute wrapping from the original source is kept as-is.
+  </Tab>
+  <Tab title="preserve-aligned">
+    Attribute wrapping from the original source is kept, but attributes are aligned vertically within each tag.
+  </Tab>
+</Tabs>
+
+### `wrap_attributes_min_attrs`
+
+**Default:** `2`
+
+The minimum number of attributes a tag must have before force-wrap attribute modes activate. Tags with fewer attributes than this value are not affected.
+
+### `wrap_attributes_indent_size`
+
+**Default:** Same as `indent_size`
+
+The number of characters used to indent wrapped attributes. Ignored for `force-aligned` and `aligned-multiple` modes, which use column alignment instead.
+
+---
+
+## Inline elements
+
+### `inline`
+
+**Default:** Standard HTML inline elements (`a`, `abbr`, `b`, `br`, `button`, `code`, `em`, `i`, `img`, `input`, `label`, `select`, `small`, `span`, `strong`, `textarea`, and others)
+
+A list of tag names treated as inline elements. Inline elements are kept on the same line as their surrounding content rather than getting their own indented lines.
+
+```javascript
+beautify.html(code, { inline: ['span', 'a', 'b', 'my-custom-tag'] });
+```
+
+### `inline_custom_elements`
+
+**Default:** `true`
+
+When `true`, custom elements (tags containing a hyphen, such as `<my-component>`) are treated as inline elements. Set to `false` to have them treated as block elements.
+
+### `unformatted`
+
+**Default:** `[]`
+
+A list of tags whose opening and closing tags (and everything between them) are output without any reformatting. Use this for tags where whitespace changes are not safe.
+
+```javascript
+beautify.html(code, { unformatted: ['code', 'pre', 'textarea'] });
+```
+
+### `content_unformatted`
+
+**Default:** `["pre", "textarea"]`
+
+A list of tags whose inner content is passed through untouched. Unlike `unformatted`, the tags themselves are formatted but their contents are not.
+
+---
+
+## Structure
+
+### `extra_liners`
+
+**Default:** `["head", "body", "/html"]`
+
+A list of tags that receive an extra blank line before them. By default, `<head>`, `<body>`, and `</html>` each get a blank line before them.
+
+```javascript
+beautify.html(code, { extra_liners: [] }); // disable extra blank lines
+```
+
+### `brace_style`
+
+**Default:** `"collapse"`
+
+Controls brace formatting for inline JavaScript within HTML. Accepts the same values as the JavaScript beautifier: `collapse`, `expand`, `end-expand`, `none`, and `collapse-preserve-inline`.
+
+---
+
+## Templating
+
+The `templating` option tells the HTML beautifier which template language tokens to identify and pass through without modification.
+
+**Default:** `["auto"]`
+
+In HTML mode, `"auto"` enables `django`, `erb`, `handlebars`, and `php` by default.
+
+| Value | Description |
+| ------------- | ------------------------------------ |
+| `auto` | Enables django, erb, handlebars, php in HTML mode. |
+| `none` | Disables all template handling. |
+| `angular` | Angular `{{ }}` expressions |
+| `django` | Django / Jinja2 `{{ }}` and `{% %}` |
+| `erb` | ERB `<%= %>` and `<% %>` |
+| `handlebars` | Handlebars / Mustache `{{ }}` |
+| `php` | PHP `<?php ?>` |
+| `smarty` | Smarty `{if}` / `{foreach}` etc. |
+
+```javascript
+beautify.html(code, { templating: ['handlebars'] });
+```
+
+---
+
+## Miscellaneous
+
+### `preserve_newlines`
+
+**Default:** `true`
+
+When `true`, blank lines in the original source are preserved in the output.
+
+### `max_preserve_newlines`
+
+**Default:** `10`
+
+Maximum number of consecutive blank lines to keep. Extra blank lines above this limit are collapsed.
+
+### `unformatted_content_delimiter`
+
+**Default:** `""` (disabled)
+
+A string delimiter used to mark regions of text content that should be kept together and not reformatted. When set, text between two occurrences of this string is passed through as-is.
+
+### `end_with_newline`
+
+**Default:** `false`
+
+When `true`, a single newline is appended to the end of the formatted output.
+
+---
+
+## Complete example
+
+```javascript
+import beautify from 'js-beautify';
+
+const input = '<html><head><title>Test</title></head><body><div class="container" id="main" data-role="page"><p>Hello world</p></div></body></html>';
+
+const output = beautify.html(input, {
+  indent_size: 2,
+  indent_inner_html: true,
+  wrap_attributes: 'force-aligned',
+  extra_liners: []
+});
+
+console.log(output);
+// <html>
+//   <head>
+//     <title>Test</title>
+//   </head>
+//   <body>
+//     <div class="container"
+//          id="main"
+//          data-role="page">
+//       <p>Hello world</p>
+//     </div>
+//   </body>
+// </html>
+```

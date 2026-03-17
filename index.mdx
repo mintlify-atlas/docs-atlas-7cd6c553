@@ -1,97 +1,89 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "JS Beautify"
+description: "Beautify JavaScript, CSS, and HTML code with a powerful multi-language formatter available as a Node.js library, CLI tool, Python package, and web library."
 ---
 
-## Setting up
+<div style={{background: "linear-gradient(135deg, #fbc826 0%, #04c754 100%)", borderRadius: "12px", padding: "48px 40px", marginBottom: "32px", color: "#2a2a2a"}}>
+  <h1 style={{fontSize: "48px", fontWeight: "700", fontFamily: "Inter, sans-serif", margin: "0 0 16px 0", lineHeight: "1.1"}}>JS Beautify</h1>
+  <p style={{fontSize: "20px", fontFamily: "Inter, sans-serif", fontWeight: "400", margin: "0 0 32px 0", maxWidth: "600px", opacity: "0.85"}}>
+    Reformat and re-indent JavaScript, CSS, and HTML. Available as a Node.js library, CLI tool, Python package, and in-browser library.
+  </p>
+  <div style={{display: "flex", gap: "12px", flexWrap: "wrap"}}>
+    <a href="/quickstart" style={{background: "#6ef0d1", color: "#000000", padding: "12px 24px", borderRadius: "4px", fontWeight: "600", fontFamily: "Inter, sans-serif", textDecoration: "none", fontSize: "16px"}}>Get Started</a>
+    <a href="https://beautifier.io/" style={{background: "#2f2f2f", color: "#ffffff", padding: "12px 24px", borderRadius: "4px", fontWeight: "600", fontFamily: "Inter, sans-serif", textDecoration: "none", fontSize: "16px"}}>Try Online</a>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="JavaScript beautifier" icon="js" href="/guides/javascript-beautifier">
+    Reformat and re-indent JavaScript code with fine-grained control over brace style, indentation, line wrapping, and more.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="CSS beautifier" icon="css3" href="/guides/css-beautifier">
+    Format CSS stylesheets with options for selector newlines, rule spacing, and indentation.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="HTML beautifier" icon="html5" href="/guides/html-beautifier">
+    Clean up HTML markup with attribute wrapping, inline tag control, and templating language support.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Configuration" icon="gear" href="/configuration/options">
+    Explore all available options including EditorConfig and `.jsbeautifyrc` support.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Install in seconds
 
-Everything you need to create world-class documentation.
+<CodeGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+```bash npm
+npm install js-beautify
+```
 
-## Need inspiration?
+```bash yarn
+yarn add js-beautify
+```
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+```bash pip
+pip install jsbeautifier
+```
+
+</CodeGroup>
+
+## Use anywhere
+
+<CardGroup cols={2}>
+  <Card title="Node.js library" icon="node-js" href="/usage/node-library">
+    Import as a CommonJS or ESM module. Call `beautify.js()`, `beautify.css()`, or `beautify.html()` with your code string and options.
+  </Card>
+  <Card title="CLI tool" icon="terminal" href="/usage/cli">
+    Run `js-beautify`, `css-beautify`, or `html-beautify` from your terminal. Pipe output, replace files in place, or write to a file.
+  </Card>
+  <Card title="Python package" icon="python" href="/usage/python">
+    Install `jsbeautifier` or `cssbeautifier` from PyPI. Use the library API or the command-line scripts.
+  </Card>
+  <Card title="Web browser" icon="globe" href="/usage/web-browser">
+    Include from a CDN and call `js_beautify()`, `css_beautify()`, or `html_beautify()` directly in a browser page.
+  </Card>
+</CardGroup>
+
+## Quick example
+
+```javascript
+const beautify = require('js-beautify');
+
+const ugly = 'function foo(a,b){return a+b;}';
+const pretty = beautify.js(ugly, { indent_size: 2 });
+
+console.log(pretty);
+// function foo(a, b) {
+//   return a + b;
+// }
+```
+
+## Key features
+
+- **Multi-language** — Beautifies JavaScript, CSS, and HTML from one package
+- **Highly configurable** — Dozens of options per language covering indentation, spacing, brace style, and more
+- **EditorConfig support** — Picks up `.editorconfig` settings automatically
+- **`.jsbeautifyrc`** — Project-level config file with per-language overrides
+- **Directives** — Inline `/* beautify ignore:start */` and `/* beautify preserve:start */` to protect regions of code
+- **Templating support** — Handles Django, ERB, Handlebars, PHP, Smarty, and Angular templates inside HTML
+- **Cross-platform** — Works in Node.js (≥14), Python, and all modern browsers

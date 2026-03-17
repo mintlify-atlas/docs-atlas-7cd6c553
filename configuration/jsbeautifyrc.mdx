@@ -1,0 +1,127 @@
+---
+title: '.jsbeautifyrc'
+description: 'Configure js-beautify with a .jsbeautifyrc file, environment variables, or a custom config path.'
+keywords: ['js-beautify', 'jsbeautifyrc', 'config file', 'configuration', 'environment variables']
+---
+
+<Note>
+  `.jsbeautifyrc` and environment variable configuration are supported by the JavaScript implementation only. The Python implementation reads only CLI arguments and options set programmatically.
+</Note>
+
+## What is .jsbeautifyrc?
+
+`.jsbeautifyrc` is a JSON file that configures js-beautify for a project. When you run the `js-beautify`, `css-beautify`, or `html-beautify` CLI commands, they search for a `.jsbeautifyrc` file starting from the current working directory (`$PWD`) and walking upward through each parent directory until the filesystem root or the user's home directory is reached.
+
+This makes it easy to commit a single config file at your project root and have it apply to all files in the project.
+
+## File format
+
+The file must contain valid JSON. Option names are the same as the CLI flag names but with underscores instead of dashes.
+
+```json .jsbeautifyrc
+{
+    "indent_size": 4,
+    "indent_char": " ",
+    "indent_with_tabs": false,
+    "eol": "\n",
+    "end_with_newline": false,
+    "brace_style": "collapse,preserve-inline"
+}
+```
+
+## Specifying a config file path
+
+Pass the `--config` flag to point directly to a config file instead of relying on directory traversal:
+
+```bash
+js-beautify --config path/to/my-config.json foo.js
+```
+
+## Environment variables
+
+You can set any beautifier option via environment variables by prefixing the option name with `jsbeautify_`:
+
+```bash
+export jsbeautify_indent_size=2
+export jsbeautify_brace_style=expand
+js-beautify foo.js
+```
+
+Environment variable names are case-sensitive and must use underscores.
+
+## Configuration priority
+
+When multiple configuration sources are present, they are merged in the following order. Earlier sources take priority over later ones:
+
+1. **CLI arguments** — highest priority
+2. **`jsbeautify_`-prefixed environment variables**
+3. **File passed via `--config`**
+4. **`.jsbeautifyrc` found by directory traversal** (from `$PWD` upward)
+5. **`.jsbeautifyrc` in the user's home directory**
+6. **Built-in defaults** — lowest priority
+
+## Language-specific overrides
+
+A `.jsbeautifyrc` file can contain top-level keys `js`, `css`, and `html` to override settings for specific languages. Settings at the top level are inherited by all languages unless overridden.
+
+The full example from the js-beautify documentation:
+
+```json .jsbeautifyrc
+{
+    "indent_size": 4,
+    "html": {
+        "end_with_newline": true,
+        "js": {
+            "indent_size": 2
+        },
+        "css": {
+            "indent_size": 2
+        }
+    },
+    "css": {
+        "indent_size": 1
+    },
+    "js": {
+        "preserve_newlines": true
+    }
+}
+```
+
+With this configuration:
+
+- **HTML files** inherit `indent_size: 4` from the top level and also end with a newline.
+- **JavaScript inside HTML** inherits `end_with_newline: true` from `html` and uses `indent_size: 2`.
+- **CSS inside HTML** inherits `end_with_newline: true` from `html` and uses `indent_size: 2`.
+- **CSS files** override the top-level setting to `indent_size: 1`.
+- **JavaScript files** inherit `indent_size: 4` and enable `preserve_newlines`.
+
+See [Language overrides](/configuration/language-overrides) for a detailed walkthrough of the inheritance model.
+
+## Example project config
+
+The following is the `jsbeautifyrc` file included in the js-beautify repository itself:
+
+```json jsbeautifyrc
+{
+    "indent_size": 2,
+    "indent_char": " ",
+    "indent_level": 0,
+    "end-with-newline": true,
+    "indent_with_tabs": false,
+    "preserve_newlines": true,
+    "max_preserve_newlines": 10,
+    "jslint_happy": false,
+    "space_after_anon_function": false,
+    "brace_style": "collapse,preserve-inline",
+    "keep_array_indentation": false,
+    "keep_function_indentation": false,
+    "space_before_conditional": true,
+    "break_chained_methods": false,
+    "eval_code": false,
+    "unescape_strings": false,
+    "wrap_line_length": 0,
+    "css": {
+        "selector_separator_newline": false
+    }
+}
+```

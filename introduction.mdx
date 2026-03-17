@@ -1,0 +1,80 @@
+---
+title: "Introduction"
+description: "js-beautify is a multi-language beautifier for JavaScript, CSS, and HTML. It reformats and re-indents code and runs in Node.js, the browser, and Python."
+keywords: ["js-beautify", "beautifier", "javascript", "css", "html", "formatter"]
+---
+
+js-beautify reformats and re-indents JavaScript, CSS, and HTML. It can unpack scripts packed by Dean Edwards' popular packer, and partly deobfuscate scripts processed by [javascript-obfuscator](https://github.com/javascript-obfuscator/javascript-obfuscator).
+
+Try it instantly at [beautifier.io](https://beautifier.io) — no installation required.
+
+## Supported environments
+
+js-beautify runs wherever you write code:
+
+<CardGroup cols={2}>
+  <Card title="Node.js library" icon="node-js" href="/usage/node-library">
+    Import via CommonJS (`require`) or ESM (`import`). Call `beautify.js()`, `beautify.css()`, or `beautify.html()` programmatically.
+  </Card>
+  <Card title="CLI tool" icon="terminal" href="/usage/cli">
+    Install globally and run `js-beautify`, `css-beautify`, or `html-beautify` directly from your terminal. Beautified output goes to `stdout` by default.
+  </Card>
+  <Card title="Python package" icon="python" href="/usage/python">
+    Install `jsbeautifier` or `cssbeautifier` from PyPI. Use the library API or the `js-beautify` / `css-beautify` command-line scripts.
+  </Card>
+  <Card title="Web browser" icon="globe" href="/usage/web-browser">
+    Include the minified bundles from a CDN. Three global functions — `js_beautify`, `css_beautify`, and `html_beautify` — become available on the page.
+  </Card>
+</CardGroup>
+
+## Key capabilities
+
+### Formatting and re-indenting
+
+The beautifier normalizes inconsistent whitespace, indentation, and brace placement across all three languages. You control the exact output through a rich set of options — indent size, indent character, brace style, line-wrap length, and more.
+
+### Unpacking packed scripts
+
+js-beautify detects and unpacks scripts compressed with Dean Edwards' `p,a,c,k,e,d` packer, making minified or obfuscated JavaScript readable again.
+
+### EditorConfig support
+
+Pass `--editorconfig` (or set `editorconfig: true` in options) and js-beautify will read your project's `.editorconfig` file to automatically pick up indentation and end-of-line settings.
+
+### `.jsbeautifyrc` configuration
+
+Place a `.jsbeautifyrc` JSON file anywhere above your working directory. js-beautify walks up the filesystem to find it and applies your settings without any extra CLI flags. Per-language overrides (`js`, `css`, `html`) are supported inside the same file.
+
+<Note>
+  `.jsbeautifyrc` and environment variable configuration are supported in the JavaScript implementation only. The Python implementation reads options passed directly to the API or via CLI flags.
+</Note>
+
+### Inline directives
+
+Control beautification from within your source files using inline comments:
+
+- `/* beautify ignore:start */` / `/* beautify ignore:end */` — treat a region as literal text and leave it completely untouched.
+- `/* beautify preserve:start */` / `/* beautify preserve:end */` — parse the region but keep its existing formatting.
+
+In HTML, use `<!-- beautify ignore:start -->` / `<!-- beautify ignore:end -->` instead.
+
+## Language beautifiers
+
+<CardGroup cols={2}>
+  <Card title="JavaScript beautifier" icon="js" href="/guides/javascript-beautifier">
+    The most fully featured beautifier. Handles re-indenting, brace style, spacing in parens, chained method calls, operator position, comma placement, and template literals. Also unpacks and partly deobfuscates scripts.
+  </Card>
+  <Card title="CSS beautifier" icon="css3" href="/guides/css-beautifier">
+    Reformats CSS stylesheets with options for selector separator newlines, newlines between rules, brace style, and indentation.
+  </Card>
+  <Card title="HTML beautifier" icon="html5" href="/guides/html-beautifier">
+    Cleans up HTML markup with fine-grained control over attribute wrapping, inline tag handling, script indentation, and templating language support (Django, ERB, Handlebars, PHP, Smarty, Angular).
+  </Card>
+  <Card title="All options" icon="gear" href="/configuration/options">
+    Browse the full list of options for all three beautifiers, their default values, and how to set them via CLI, API, or config file.
+  </Card>
+</CardGroup>
+
+## Version and license
+
+The current release is **1.15.4**. js-beautify is released under the [MIT license](https://github.com/beautifier/js-beautify/blob/main/LICENSE).

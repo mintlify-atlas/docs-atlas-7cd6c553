@@ -1,0 +1,190 @@
+---
+title: "Node.js library"
+description: "Use js-beautify as a Node.js library to beautify JavaScript, CSS, and HTML strings programmatically."
+keywords: ["node", "nodejs", "library", "require", "import", "esm", "commonjs", "api"]
+---
+
+## Installation
+
+Install `js-beautify` as a local project dependency:
+
+<CodeGroup>
+
+```bash npm
+npm install js-beautify
+```
+
+```bash yarn
+yarn add js-beautify
+```
+
+```bash pnpm
+pnpm add js-beautify
+```
+
+</CodeGroup>
+
+## Importing the package
+
+<CodeGroup>
+
+```javascript CommonJS
+var beautify = require('js-beautify');
+```
+
+```javascript ESM
+import beautify from 'js-beautify';
+```
+
+</CodeGroup>
+
+The default export is a function that beautifies JavaScript. It also exposes `.js()`, `.css()`, and `.html()` methods for each language.
+
+## Function signatures
+
+All three beautifier methods share the same signature:
+
+```javascript
+beautify.js(code, options)   // returns string
+beautify.css(code, options)  // returns string
+beautify.html(code, options) // returns string
+```
+
+- `code` — the source string to beautify.
+- `options` — an optional object of [configuration options](/configuration/options). Option names use underscores (e.g. `indent_size`, not `indent-size`).
+
+Calling `beautify(code, options)` directly (without `.js`) is equivalent to calling `beautify.js(code, options)`.
+
+## Beautifying code
+
+<Tabs>
+  <Tab title="JavaScript">
+    ```javascript
+    var beautify = require('js-beautify');
+
+    var ugly = 'function add(a,b){return a+b;}';
+    var pretty = beautify.js(ugly, { indent_size: 2 });
+
+    console.log(pretty);
+    // function add(a, b) {
+    //   return a + b;
+    // }
+    ```
+
+    The top-level `beautify()` export is an alias for `beautify.js()`:
+
+    ```javascript
+    var beautify = require('js-beautify');
+
+    // These three calls are equivalent:
+    beautify('function foo(){}', { indent_size: 2 });
+    beautify.js('function foo(){}', { indent_size: 2 });
+    beautify.js_beautify('function foo(){}', { indent_size: 2 });
+    ```
+  </Tab>
+  <Tab title="CSS">
+    ```javascript
+    var beautify = require('js-beautify');
+
+    var ugly = 'a{color:red;background:blue;font-size:14px}';
+    var pretty = beautify.css(ugly, { indent_size: 2 });
+
+    console.log(pretty);
+    // a {
+    //   color: red;
+    //   background: blue;
+    //   font-size: 14px
+    // }
+    ```
+  </Tab>
+  <Tab title="HTML">
+    ```javascript
+    var beautify = require('js-beautify');
+
+    var ugly = '<div><p>Hello</p><span>World</span></div>';
+    var pretty = beautify.html(ugly, { indent_size: 2 });
+
+    console.log(pretty);
+    // <div>
+    //   <p>Hello</p><span>World</span>
+    // </div>
+    ```
+  </Tab>
+</Tabs>
+
+## Reading a file and beautifying it
+
+Use Node's built-in `fs.readFile` to read a source file, then pass the contents to the appropriate beautifier:
+
+```javascript
+var beautify = require('js-beautify');
+var fs = require('fs');
+
+fs.readFile('foo.js', 'utf8', function(err, data) {
+  if (err) {
+    throw err;
+  }
+  console.log(beautify.js(data, { indent_size: 2, space_in_empty_paren: true }));
+});
+```
+
+## ESM import usage
+
+```javascript
+import beautify from 'js-beautify';
+
+// Beautify JavaScript
+beautify.js('function foo(){return 1;}', { indent_size: 2 });
+
+// Beautify CSS
+beautify.css('a{color:red;}', { indent_size: 2 });
+
+// Beautify HTML
+beautify.html('<div><p>text</p></div>', { indent_size: 2 });
+```
+
+## All available aliases
+
+The following aliases all point to the same underlying functions:
+
+```javascript
+var beautify = require('js-beautify');
+
+// JavaScript — all three are equivalent:
+var beautify_js = require('js-beautify');          // default export
+var beautify_js = require('js-beautify').js;       // short alias
+var beautify_js = require('js-beautify').js_beautify; // legacy alias
+
+// CSS — both are equivalent:
+var beautify_css = require('js-beautify').css;          // short alias
+var beautify_css = require('js-beautify').css_beautify; // legacy alias
+
+// HTML — both are equivalent:
+var beautify_html = require('js-beautify').html;          // short alias
+var beautify_html = require('js-beautify').html_beautify; // legacy alias
+```
+
+<Note>
+  The `js_beautify`, `css_beautify`, and `html_beautify` properties are legacy aliases retained for backwards compatibility. Prefer the short `.js`, `.css`, and `.html` aliases in new code.
+</Note>
+
+## Passing options
+
+Option names match the CLI flag names with dashes replaced by underscores. For example, `--indent-size 2 --space-in-empty-paren` becomes `{ indent_size: 2, space_in_empty_paren: true }`.
+
+```javascript
+var beautify = require('js-beautify');
+
+var options = {
+  indent_size: 2,
+  indent_char: ' ',
+  preserve_newlines: true,
+  max_preserve_newlines: 2,
+  brace_style: 'collapse',
+  end_with_newline: true
+};
+
+var result = beautify.js('function foo(){return 1;}', options);
+```
+
+For the full list of available options and their defaults, see [Configuration options](/configuration/options).

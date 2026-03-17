@@ -1,0 +1,78 @@
+---
+title: 'EditorConfig integration'
+description: 'How js-beautify reads .editorconfig files and maps their settings to beautifier options.'
+keywords: ['js-beautify', 'editorconfig', 'indent', 'end of line', 'wrap line length']
+---
+
+[EditorConfig](https://editorconfig.org/) is a file format for defining consistent coding styles across editors and tools. js-beautify can read `.editorconfig` files and use their settings when formatting a file.
+
+## Enabling EditorConfig
+
+EditorConfig support is disabled by default. Enable it with the `--editorconfig` CLI flag or the `editorconfig: true` option:
+
+```bash CLI
+js-beautify --editorconfig foo.js
+```
+
+```json .jsbeautifyrc
+{
+  "editorconfig": true
+}
+```
+
+```javascript API
+const beautify = require('js-beautify');
+beautify.js(code, { editorconfig: true });
+```
+
+When enabled, js-beautify uses the [editorconfig](https://www.npmjs.com/package/editorconfig) npm package to locate and parse the `.editorconfig` file that applies to each input file being formatted.
+
+## Property mapping
+
+Only a subset of EditorConfig properties are read by js-beautify. The table below shows which EditorConfig properties map to which js-beautify options:
+
+| EditorConfig property | js-beautify option | Notes |
+| --- | --- | --- |
+| `indent_style = tab` | `indent_with_tabs = true` | |
+| `indent_style = space` | `indent_with_tabs = false` | |
+| `indent_size` | `indent_size` | |
+| `max_line_length` | `wrap_line_length` | `off` maps to `0` (disabled) |
+| `insert_final_newline = true` | `end_with_newline = true` | |
+| `insert_final_newline = false` | `end_with_newline = false` | |
+| `end_of_line = lf` | `eol = "\n"` | |
+| `end_of_line = crlf` | `eol = "\r\n"` | |
+| `end_of_line = cr` | `eol = "\r"` | |
+
+EditorConfig properties not listed above (such as `charset` or `trim_trailing_whitespace`) are not read by js-beautify.
+
+## Example .editorconfig
+
+```ini .editorconfig
+root = true
+
+[*]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+insert_final_newline = true
+
+[*.js]
+max_line_length = 100
+
+[*.html]
+indent_size = 4
+```
+
+With the above `.editorconfig` and `--editorconfig` enabled:
+
+- All files get `indent_with_tabs: false`, `indent_size: 2`, `eol: "\n"`, and `end_with_newline: true`.
+- JavaScript files additionally get `wrap_line_length: 100`.
+- HTML files override `indent_size` to `4`.
+
+## Override behavior
+
+<Tip>
+  EditorConfig settings are applied after `.jsbeautifyrc` is loaded but before CLI arguments are processed. This means CLI arguments and explicit options in your `.jsbeautifyrc` that overlap with EditorConfig properties will not be overridden by EditorConfig.
+</Tip>
+
+Explicitly setting an option via `--indent-size 4` on the CLI will always win over any `indent_size` value from an `.editorconfig` file, regardless of how the EditorConfig file is structured.

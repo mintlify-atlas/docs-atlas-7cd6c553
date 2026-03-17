@@ -1,0 +1,130 @@
+---
+title: "Web browser"
+description: "Load js-beautify from a CDN and call js_beautify, css_beautify, and html_beautify directly in any web page."
+keywords: ["browser", "cdn", "cdnjs", "script", "web", "amd", "requirejs"]
+---
+
+## Loading from a CDN
+
+js-beautify is hosted on [cdnjs](https://cdnjs.com/libraries/js-beautify). Include one or more script tags depending on which languages you need to beautify.
+
+<Tabs>
+  <Tab title="Minified (production)">
+    ```html
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-html.min.js"></script>
+    ```
+  </Tab>
+  <Tab title="Unminified (debugging)">
+    ```html
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-css.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-html.js"></script>
+    ```
+  </Tab>
+</Tabs>
+
+You only need to include the scripts for the languages you intend to use. Each script is independent.
+
+<Warning>
+  cdnjs is a free service with no uptime or support guarantees. For production applications that require high availability, self-host the beautifier bundles from your own server or build process.
+</Warning>
+
+## Global functions
+
+Each script exposes a single global function on the `window` object:
+
+| Script | Global function | Use for |
+| --- | --- | --- |
+| `beautify.js` / `beautify.min.js` | `js_beautify(code, options)` | JavaScript and JSON |
+| `beautify-css.js` / `beautify-css.min.js` | `css_beautify(code, options)` | CSS |
+| `beautify-html.js` / `beautify-html.min.js` | `html_beautify(code, options)` | HTML |
+
+All three functions accept a code string as the first argument and an optional options object as the second argument. Each returns the beautified string.
+
+## Basic example
+
+```javascript
+// Beautify JavaScript
+var prettyJs = js_beautify('function foo(){return 1;}', { indent_size: 2 });
+
+// Beautify CSS
+var prettyCss = css_beautify('a{color:red;background:blue}', { indent_size: 2 });
+
+// Beautify HTML
+var prettyHtml = html_beautify('<div><p>Hello</p></div>', { indent_size: 2 });
+```
+
+## Passing options
+
+Pass an options object as the second argument. Option names use underscores:
+
+```javascript
+var options = {
+  indent_size: 2,
+  space_in_empty_paren: true
+};
+
+var result = js_beautify('function foo(){return 1;}', options);
+```
+
+Option names correspond to the CLI flag names with dashes replaced by underscores. For the full list of options see [Configuration options](/configuration/options).
+
+## Complete working example
+
+The example below includes a full HTML page that loads the beautifier, takes user input from a textarea, and displays the formatted output:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>js-beautify example</title>
+</head>
+<body>
+  <h1>Beautify JavaScript</h1>
+  <textarea id="input" rows="8" cols="60">function foo(){var x=1;return x;}</textarea>
+  <br />
+  <button id="btn">Beautify</button>
+  <pre id="output"></pre>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify.min.js"></script>
+  <script>
+    document.getElementById('btn').addEventListener('click', function () {
+      var input = document.getElementById('input').value;
+      var output = js_beautify(input, { indent_size: 2 });
+      document.getElementById('output').textContent = output;
+    });
+  </script>
+</body>
+</html>
+```
+
+## AMD / RequireJS support
+
+The library detects AMD loaders automatically. If `define` is available and `define.amd` is set, the library registers itself as an AMD module instead of assigning to global variables:
+
+```javascript
+require.config({
+  paths: {
+    'beautify':      'https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify.min',
+    'beautify-css':  'https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-css.min',
+    'beautify-html': 'https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-html.min'
+  }
+});
+
+require(['beautify', 'beautify-css', 'beautify-html'], function (jsBeautify, cssBeautify, htmlBeautify) {
+  var prettyJs   = jsBeautify.js_beautify('function foo(){return 1;}', { indent_size: 2 });
+  var prettyCss  = cssBeautify.css_beautify('a{color:red;}', { indent_size: 2 });
+  var prettyHtml = htmlBeautify.html_beautify('<div><p>Hi</p></div>', { indent_size: 2 });
+
+  console.log(prettyJs);
+  console.log(prettyCss);
+  console.log(prettyHtml);
+});
+```
+
+<Note>
+  When loaded via RequireJS, each module exposes its own global function (`js_beautify`, `css_beautify`, `html_beautify`) directly on the returned module object rather than on `window`.
+</Note>

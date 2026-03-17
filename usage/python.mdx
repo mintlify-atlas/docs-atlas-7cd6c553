@@ -1,0 +1,153 @@
+---
+title: "Python"
+description: "Use jsbeautifier and cssbeautifier to beautify JavaScript and CSS from Python code or the command line."
+keywords: ["python", "jsbeautifier", "cssbeautifier", "pip", "library"]
+---
+
+<Note>
+  The Python implementation supports JavaScript and CSS only. HTML beautification is not available in the Python version.
+</Note>
+
+## Installation
+
+<Tabs>
+  <Tab title="jsbeautifier">
+    Install the `jsbeautifier` package to beautify JavaScript:
+
+    ```bash
+    pip install jsbeautifier
+    ```
+
+    This also installs a `js-beautify` command-line script.
+  </Tab>
+  <Tab title="cssbeautifier">
+    Install the `cssbeautifier` package to beautify CSS:
+
+    ```bash
+    pip install cssbeautifier
+    ```
+
+    `cssbeautifier` depends on `jsbeautifier`, so both packages are installed together.
+
+    This installs a `css-beautify` command-line script in addition to `js-beautify`.
+  </Tab>
+</Tabs>
+
+## Beautifying code
+
+<Tabs>
+  <Tab title="JavaScript">
+    ### Basic usage
+
+    ```python
+    import jsbeautifier
+
+    result = jsbeautifier.beautify('function foo(){return 1;}')
+    print(result)
+    # function foo() {
+    #     return 1;
+    # }
+    ```
+
+    ### Beautify from a file
+
+    ```python
+    import jsbeautifier
+
+    result = jsbeautifier.beautify_file('foo.js')
+    print(result)
+    ```
+
+    ### Passing options
+
+    Use `jsbeautifier.default_options()` to get an options object, modify the properties you need, then pass it to `beautify()` or `beautify_file()`:
+
+    ```python
+    import jsbeautifier
+
+    opts = jsbeautifier.default_options()
+    opts.indent_size = 2
+    opts.space_in_empty_paren = True
+
+    result = jsbeautifier.beautify('function foo(){return 1;}', opts)
+    print(result)
+    # function foo() {
+    #   return 1;
+    # }
+    ```
+
+    Option names use underscores and correspond to the CLI flag names (e.g. `--indent-size` becomes `indent_size`).
+  </Tab>
+  <Tab title="CSS">
+    ### Basic usage
+
+    ```python
+    import cssbeautifier
+
+    result = cssbeautifier.beautify('a{color:red;background:blue}')
+    print(result)
+    # a {
+    #     color: red;
+    #     background: blue
+    # }
+    ```
+
+    ### Beautify from a file
+
+    ```python
+    import cssbeautifier
+
+    result = cssbeautifier.beautify_file('styles.css')
+    print(result)
+    ```
+
+    ### Passing options
+
+    ```python
+    import cssbeautifier
+
+    opts = cssbeautifier.default_options()
+    opts.indent_size = 2
+    opts.end_with_newline = True
+
+    result = cssbeautifier.beautify('a{color:red;}', opts)
+    print(result)
+    ```
+  </Tab>
+</Tabs>
+
+## Available functions
+
+Both `jsbeautifier` and `cssbeautifier` expose the same three functions:
+
+| Function | Description |
+| --- | --- |
+| `beautify(string, opts)` | Beautify a code string. Returns the formatted string. |
+| `beautify_file(path, opts)` | Read a file and beautify its contents. Returns the formatted string. |
+| `default_options()` | Return an options object populated with default values. |
+
+## CLI usage after pip install
+
+Both `jsbeautifier` and `cssbeautifier` install command-line scripts:
+
+```bash
+# Beautify a JavaScript file (output to stdout)
+js-beautify file.js
+
+# Write output back to the same file
+js-beautify --replace file.js
+
+# Write output to a new file
+js-beautify file.js --outfile file.pretty.js
+
+# Beautify CSS
+css-beautify styles.css
+
+# Set indentation to 2 spaces
+js-beautify --indent-size 2 file.js
+
+# Read from stdin
+cat file.js | js-beautify -
+```
+
+Beautified output goes to `stdout` by default. The Python CLI accepts the same flags as the Node.js CLI. For the full flag list see [CLI](/usage/cli).

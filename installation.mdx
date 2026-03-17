@@ -1,0 +1,208 @@
+---
+title: "Installation"
+description: "Install js-beautify as a Node.js package, a Python package, or load it directly in a web browser from a CDN."
+keywords: ["install", "npm", "pip", "cdn", "node", "python"]
+---
+
+## System requirements
+
+| Environment | Minimum version |
+| --- | --- |
+| Node.js | 14 or higher |
+| Python | 3 (for `jsbeautifier` and `cssbeautifier`) |
+| Browser | Any modern browser; IE 11 also supported |
+
+---
+
+<Tabs>
+  <Tab title="Node.js">
+    ## Install the npm package
+
+    You can install js-beautify as a **local project dependency** or **globally** to use the CLI.
+
+    ### Local installation (library usage)
+
+    Install as a local dependency when you want to use js-beautify programmatically inside a Node.js project.
+
+    <CodeGroup>
+
+    ```bash npm
+    npm install js-beautify
+    ```
+
+    ```bash yarn
+    yarn add js-beautify
+    ```
+
+    ```bash pnpm
+    pnpm add js-beautify
+    ```
+
+    </CodeGroup>
+
+    After installation, import the package in your code:
+
+    ```javascript CommonJS
+    const beautify = require('js-beautify');
+    ```
+
+    ```javascript ESM
+    import beautify from 'js-beautify';
+    ```
+
+    ### Global installation (CLI usage)
+
+    Install globally to make the `js-beautify`, `css-beautify`, and `html-beautify` executables available system-wide.
+
+    <Steps>
+      <Step title="Install the package globally">
+        <CodeGroup>
+
+        ```bash npm
+        npm install -g js-beautify
+        ```
+
+        ```bash yarn
+        yarn global add js-beautify
+        ```
+
+        </CodeGroup>
+      </Step>
+      <Step title="Verify the installation">
+        ```bash
+        js-beautify --version
+        ```
+        You should see the installed version number, for example `1.15.4`.
+      </Step>
+      <Step title="Beautify a file">
+        ```bash
+        js-beautify foo.js
+        ```
+        Beautified output is written to `stdout` by default.
+      </Step>
+    </Steps>
+
+    ### Installing a pre-release version
+
+    To install a beta or release-candidate version, use the `next` dist-tag:
+
+    ```bash
+    npm install js-beautify@next
+    ```
+
+    <Note>
+      The `next` tag tracks the latest pre-release. For production use, install the stable version without any dist-tag.
+    </Note>
+  </Tab>
+
+  <Tab title="Python">
+    ## Install with pip
+
+    js-beautify provides two separate Python packages:
+
+    - **`jsbeautifier`** — beautifies JavaScript.
+    - **`cssbeautifier`** — beautifies CSS (depends on `jsbeautifier`).
+
+    <Note>
+      The Python implementation can beautify JavaScript and CSS only. HTML beautification is not supported in the Python version.
+    </Note>
+
+    ### Install jsbeautifier
+
+    <Steps>
+      <Step title="Install the package">
+        ```bash
+        pip install jsbeautifier
+        ```
+      </Step>
+      <Step title="Verify the installation">
+        ```bash
+        js-beautify --version
+        ```
+        The `jsbeautifier` package installs a `js-beautify` console script.
+      </Step>
+      <Step title="Beautify a file">
+        ```bash
+        js-beautify file.js
+        ```
+        Beautified output is written to `stdout` by default.
+      </Step>
+    </Steps>
+
+    ### Install cssbeautifier
+
+    <Steps>
+      <Step title="Install the package">
+        ```bash
+        pip install cssbeautifier
+        ```
+        This installs both `cssbeautifier` and `jsbeautifier` (as a dependency).
+      </Step>
+      <Step title="Verify the installation">
+        ```bash
+        css-beautify --version
+        ```
+        The `cssbeautifier` package installs a `css-beautify` console script.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Browser (CDN)">
+    ## Load from a CDN
+
+    js-beautify is hosted on [cdnjs](https://cdnjs.com/libraries/js-beautify). Include one or more of the script tags below in your HTML file depending on which languages you need.
+
+    ### Minified bundles (recommended for production)
+
+    ```html
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-html.min.js"></script>
+    ```
+
+    ### Unminified bundles (useful for debugging)
+
+    ```html
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-css.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify-html.js"></script>
+    ```
+
+    You only need to include the scripts for the languages you intend to beautify. Each script is independent.
+
+    ### Usage after loading
+
+    Each script exposes a global function:
+
+    | Script | Global function |
+    | --- | --- |
+    | `beautify.js` | `js_beautify(code, options)` |
+    | `beautify-css.js` | `css_beautify(code, options)` |
+    | `beautify-html.js` | `html_beautify(code, options)` |
+
+    <Steps>
+      <Step title="Include the script in your HTML">
+        ```html
+        <!DOCTYPE html>
+        <html lang="en">
+          <body>
+            <!-- your page content -->
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.4/beautify.min.js"></script>
+            <script src="script.js"></script>
+          </body>
+        </html>
+        ```
+      </Step>
+      <Step title="Call the global function from your script">
+        ```javascript script.js
+        const result = js_beautify('function foo(){return 1;}', { indent_size: 2 });
+        console.log(result);
+        ```
+      </Step>
+    </Steps>
+
+    <Warning>
+      cdnjs is a free service with no uptime or support guarantees. For production applications that require high availability, self-host the beautifier bundles instead.
+    </Warning>
+  </Tab>
+</Tabs>

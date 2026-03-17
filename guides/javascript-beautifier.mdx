@@ -1,0 +1,432 @@
+---
+title: "JavaScript beautifier"
+description: "Format, re-indent, and partially deobfuscate JavaScript with beautify.js(). A complete reference for every option."
+keywords: ["javascript", "beautifier", "js-beautify", "indent", "brace-style", "options"]
+---
+
+The JavaScript beautifier reformats and re-indents JavaScript source code. It also unpacks scripts packed by Dean Edwards' popular packer and performs partial deobfuscation of output from the [javascript-obfuscator](https://github.com/javascript-obfuscator/javascript-obfuscator) npm package.
+
+## Function signature
+
+```javascript
+beautify.js(code, options)
+```
+
+| Parameter | Type | Description |
+| --------- | ------ | -------------------------------------------------- |
+| `code` | string | The JavaScript source code to beautify. |
+| `options` | object | Optional. An object containing any of the options described below. |
+
+**Returns:** A formatted string.
+
+```javascript
+import beautify from 'js-beautify';
+
+const result = beautify.js('function foo(){return 1;}', {
+  indent_size: 2,
+  brace_style: 'collapse'
+});
+// function foo() {
+//   return 1;
+// }
+```
+
+## Indentation
+
+### `indent_size`
+
+**Default:** `4`
+
+Number of spaces (or the size unit when using tabs) per indentation level.
+
+```javascript
+beautify.js('function foo(){if(true){return 1;}}', { indent_size: 2 });
+// function foo() {
+//   if (true) {
+//     return 1;
+//   }
+// }
+```
+
+### `indent_char`
+
+**Default:** `" "` (space)
+
+The character used for each unit of indentation. Typically a space or a tab character.
+
+```javascript
+beautify.js('function foo(){return 1;}', { indent_char: '\t', indent_size: 1 });
+```
+
+### `indent_with_tabs`
+
+**Default:** `false`
+
+When `true`, indentation uses tab characters regardless of `indent_char`. Sets `indent_char` to `\t` internally. Overrides `indent_size` if `indent_size` is `1`.
+
+```javascript
+beautify.js('function foo(){return 1;}', { indent_with_tabs: true });
+```
+
+### `indent_level`
+
+**Default:** `0`
+
+Initial indentation level. Use this when the code you are formatting is meant to be embedded inside already-indented output.
+
+```javascript
+beautify.js('function foo(){return 1;}', { indent_size: 2, indent_level: 2 });
+// Output starts at two levels of indentation
+```
+
+### `indent_empty_lines`
+
+**Default:** `false`
+
+When `true`, empty lines retain their surrounding indentation whitespace rather than being output as completely blank lines.
+
+---
+
+## Brace style
+
+The `brace_style` option controls where opening and closing curly braces are placed. It accepts a comma-separated string from the values `collapse`, `expand`, `end-expand`, and `none`, with an optional `preserve-inline` modifier.
+
+<Tabs>
+  <Tab title="collapse (default)">
+    Opening braces are placed on the same line as the statement. Closing braces share a line with `else`, `catch`, and `finally`.
+
+    ```javascript
+    // Input
+    function example() { if (true) { return 1; } else { return 2; } }
+
+    // Output: brace_style: 'collapse'
+    function example() {
+        if (true) {
+            return 1;
+        } else {
+            return 2;
+        }
+    }
+    ```
+  </Tab>
+  <Tab title="expand">
+    Every brace gets its own line — both opening and closing braces.
+
+    ```javascript
+    // Output: brace_style: 'expand'
+    function example()
+    {
+        if (true)
+        {
+            return 1;
+        }
+        else
+        {
+            return 2;
+        }
+    }
+    ```
+  </Tab>
+  <Tab title="end-expand">
+    Opening braces stay on the same line as their statement, but closing braces get their own line (and `else`/`catch`/`finally` go on a new line).
+
+    ```javascript
+    // Output: brace_style: 'end-expand'
+    function example() {
+        if (true) {
+            return 1;
+        }
+        else {
+            return 2;
+        }
+    }
+    ```
+  </Tab>
+  <Tab title="none">
+    The beautifier does not change the position of braces. Brace placement from the original source is preserved.
+
+    ```javascript
+    // Output: brace_style: 'none'
+    // Braces stay wherever they were in the input
+    ```
+  </Tab>
+  <Tab title="preserve-inline">
+    Combine `preserve-inline` with any of the above styles. When the body of a block fits on one line in the original source, it remains inline. Multi-line blocks are formatted per the base style.
+
+    ```javascript
+    // Output: brace_style: 'collapse,preserve-inline'
+    var obj = { a: 1, b: 2 };         // stays inline
+    function longFunction() {          // multi-line, formatted normally
+        doSomethingFirst();
+        doSomethingSecond();
+    }
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+## Newlines
+
+### `preserve_newlines`
+
+**Default:** `true`
+
+When `true`, blank lines in the original source are kept in the output. Disable with `--no-preserve-newlines` on the CLI.
+
+### `max_preserve_newlines`
+
+**Default:** `10`
+
+The maximum number of consecutive blank lines to preserve in a single run. Additional blank lines above this limit are collapsed.
+
+```javascript
+beautify.js(code, { preserve_newlines: true, max_preserve_newlines: 2 });
+```
+
+### `eol`
+
+**Default:** `"auto"`
+
+The line-ending character(s) to use. `"auto"` detects the first newline in the source and uses that style; if none is found it defaults to `\n`. Accepts `"\n"`, `"\r\n"`, or `"\r"`.
+
+### `end_with_newline`
+
+**Default:** `false`
+
+When `true`, a single newline character is appended to the end of the output.
+
+---
+
+## Spacing
+
+### `space_in_paren`
+
+**Default:** `false`
+
+Add padding spaces inside parentheses: `f( a, b )` instead of `f(a, b)`.
+
+```javascript
+beautify.js('foo(a, b)', { space_in_paren: true });
+// foo( a, b )
+```
+
+### `space_in_empty_paren`
+
+**Default:** `false`
+
+Add a single space inside empty parentheses: `f( )` instead of `f()`. Only meaningful when `space_in_paren` is also `true`.
+
+```javascript
+beautify.js('foo()', { space_in_paren: true, space_in_empty_paren: true });
+// foo( )
+```
+
+### `space_after_anon_function`
+
+**Default:** `false`
+
+Add a space between the `function` keyword and its parentheses for anonymous functions: `function ()` instead of `function()`.
+
+```javascript
+beautify.js('var f = function(){};', { space_after_anon_function: true });
+// var f = function () {};
+```
+
+<Note>
+  Setting `jslint_happy: true` automatically enables `space_after_anon_function`.
+</Note>
+
+### `space_after_named_function`
+
+**Default:** `false`
+
+Add a space between the function name and its parentheses for named functions: `function example ()` instead of `function example()`.
+
+```javascript
+beautify.js('function example(){}', { space_after_named_function: true });
+// function example () {}
+```
+
+### `space_before_conditional`
+
+**Default:** `true`
+
+Add a space before the parentheses of `if`, `for`, `while`, and `switch` statements. This option is not exposed on the CLI.
+
+```javascript
+beautify.js('if(x){y();}', { space_before_conditional: true });
+// if (x) { y(); }
+```
+
+---
+
+## Chaining
+
+### `unindent_chained_methods`
+
+**Default:** `false`
+
+When `true`, method chains are not indented relative to the object they are called on.
+
+```javascript
+// unindent_chained_methods: false (default)
+promise
+    .then(doA)
+    .then(doB)
+    .catch(handleErr);
+
+// unindent_chained_methods: true
+promise
+.then(doA)
+.then(doB)
+.catch(handleErr);
+```
+
+### `break_chained_methods`
+
+**Default:** `false`
+
+When `true`, each method call in a chain is placed on its own line, even if they appear on the same line in the input.
+
+```javascript
+beautify.js('promise.then(doA).then(doB).catch(err)', { break_chained_methods: true });
+// promise
+//     .then(doA)
+//     .then(doB)
+//     .catch(err)
+```
+
+---
+
+## Miscellaneous
+
+### `keep_array_indentation`
+
+**Default:** `false`
+
+Preserve the original indentation of array elements. Useful when array contents are manually aligned.
+
+```javascript
+// keep_array_indentation: true
+var a = [1,
+         2,
+         3];
+// Original alignment is retained
+```
+
+### `unescape_strings`
+
+**Default:** `false`
+
+Decode printable characters that are encoded in `\xNN` or `\uNNNN` notation within strings. For example, `\x41` becomes `A`.
+
+```javascript
+beautify.js('var s = "\\x48ello";', { unescape_strings: true });
+// var s = "Hello";
+```
+
+### `wrap_line_length`
+
+**Default:** `0` (disabled)
+
+Wrap lines that exceed N characters. Set to `0` to disable wrapping. The beautifier inserts line breaks at logical wrap points (after commas, operators, etc.).
+
+```javascript
+beautify.js(code, { wrap_line_length: 80 });
+```
+
+### `e4x`
+
+**Default:** `false`
+
+Pass E4X XML literals through untouched. E4X is a non-standard ActionScript/Mozilla extension. Enable this if your code contains XML literal syntax.
+
+### `comma_first`
+
+**Default:** `false`
+
+Place commas at the beginning of new lines instead of at the end of the previous line.
+
+```javascript
+// comma_first: false (default)
+var obj = {
+    a: 1,
+    b: 2,
+    c: 3
+};
+
+// comma_first: true
+var obj = {
+    a: 1
+  , b: 2
+  , c: 3
+};
+```
+
+### `operator_position`
+
+**Default:** `"before-newline"`
+
+Controls where operators are placed when a line break is inserted around them. Accepts:
+
+| Value | Behavior |
+| ------------------ | ------------------------------------------ |
+| `before-newline` | Operator stays at the end of the line. |
+| `after-newline` | Operator moves to the beginning of the next line. |
+| `preserve-newline` | Operator position matches the original source. |
+
+```javascript
+// operator_position: 'before-newline' (default)
+var result = value1 +
+    value2;
+
+// operator_position: 'after-newline'
+var result = value1
+    + value2;
+```
+
+---
+
+## Templating
+
+The `templating` option controls which template language syntax the beautifier recognizes and preserves when it encounters template tokens inside JavaScript.
+
+**Default:** `["auto"]`
+
+In JavaScript mode, `"auto"` means no template language handling is applied. You can explicitly enable specific languages:
+
+| Value | Description |
+| ------------- | ------------------------------------ |
+| `auto` | No templating in JavaScript mode. |
+| `none` | Explicitly disable all templating. |
+| `django` | Django / Jinja2 `{{ }}` and `{% %}` |
+| `erb` | ERB `<%= %>` and `<% %>` |
+| `handlebars` | Handlebars / Mustache `{{ }}` |
+| `php` | PHP `<?php ?>` |
+| `smarty` | Smarty `{if}` / `{foreach}` etc. |
+| `angular` | Angular `{{ }}` |
+
+```javascript
+beautify.js(code, { templating: ['django', 'handlebars'] });
+```
+
+---
+
+## Unpacking packed scripts
+
+The JavaScript beautifier automatically detects and unpacks scripts packed with [Dean Edwards' JavaScript Packer](http://dean.edwards.name/packer/). No special option is needed — just pass the packed source as the `code` argument.
+
+```javascript
+import beautify from 'js-beautify';
+
+// Packed source (eval-based packer output)
+const packed = `eval(function(p,a,c,k,e,d){...}('...',...))`;
+
+const unpacked = beautify.js(packed);
+// Output is the original, reformatted JavaScript
+```
+
+<Note>
+  Deobfuscation of [javascript-obfuscator](https://github.com/javascript-obfuscator/javascript-obfuscator) output is partial. The beautifier reformats what it can parse but cannot fully reverse the obfuscation.
+</Note>

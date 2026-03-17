@@ -1,0 +1,133 @@
+---
+title: "Directives"
+description: "Use inline comment directives to control beautifier behavior within your source files — ignore or preserve specific sections."
+keywords: ["directives", "ignore", "preserve", "inline comments", "beautify ignore", "beautify preserve"]
+---
+
+Directives are special comment-based instructions you embed in your source files to control how the beautifier processes specific sections. They let you opt out of formatting for regions of code that should be left exactly as written.
+
+## Comment syntax
+
+The syntax differs by language:
+
+<Tabs>
+  <Tab title="JavaScript and CSS">
+    ```javascript
+    /* beautify {name}:{value} */
+    ```
+
+    Example:
+
+    ```javascript
+    /* beautify ignore:start */
+    // content here is ignored
+    /* beautify ignore:end */
+    ```
+  </Tab>
+  <Tab title="HTML">
+    ```html
+    <!-- beautify {name}:{value} -->
+    ```
+
+    Example:
+
+    ```html
+    <!-- beautify ignore:start -->
+    <!-- content here is ignored -->
+    <!-- beautify ignore:end -->
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+## The `ignore` directive
+
+The `ignore` directive tells the beautifier to treat a section as literal text. The content is not parsed, tokenized, or altered in any way — it is written to the output exactly as it appears in the input.
+
+Use `ignore` when a section contains content that is not valid syntax in the current language — for example, a template string or a domain-specific language embedded inside JavaScript.
+
+### Syntax
+
+```javascript
+/* beautify ignore:start */
+... content the beautifier will not touch ...
+/* beautify ignore:end */
+```
+
+### Example (from the README)
+
+```javascript
+// Use ignore when the content is not parsable in the current language, JavaScript in this case.
+var a =  1;
+/* beautify ignore:start */
+ {This is some strange{template language{using open-braces?
+/* beautify ignore:end */
+```
+
+After beautification, this file remains unchanged. The `var a = 1;` line is untouched by the ignore block, but the template-like content between `ignore:start` and `ignore:end` is never parsed and is written out verbatim.
+
+### When to use `ignore`
+
+- Content that uses syntax not valid in the current language (embedded templates, DSLs)
+- Strings containing characters that would confuse the parser
+- Any region where the beautifier produces errors or corrupts output
+
+---
+
+## The `preserve` directive
+
+The `preserve` directive tells the beautifier to parse a section of code but keep the existing formatting intact. The code is read and validated as normal language syntax, but the whitespace and line breaks you have chosen are not changed.
+
+Use `preserve` when the code is valid syntax but you have manually formatted it in a way you want to keep — for example, vertically aligned object properties.
+
+<Warning>
+  The `preserve` directive works in **JavaScript and HTML only**. It has no effect in CSS.
+</Warning>
+
+### Syntax
+
+```javascript
+/* beautify preserve:start */
+... valid code whose formatting is kept ...
+/* beautify preserve:end */
+```
+
+### Example (from the README)
+
+```javascript
+// Use preserve when the content is valid syntax in the current language, JavaScript in this case.
+// This will parse the code and preserve the existing formatting.
+/* beautify preserve:start */
+{
+    browserName: 'internet explorer',
+    platform:    'Windows 7',
+    version:     '8'
+}
+/* beautify preserve:end */
+```
+
+After beautification, the alignment of the property values is kept exactly as written, even though the beautifier would normally remove the extra spaces.
+
+### When to use `preserve`
+
+- Manually aligned object literals or arrays that would lose alignment after formatting
+- Configuration blocks formatted for readability in a specific way
+- Any valid code section where the existing style is intentional
+
+---
+
+## Comparing `ignore` and `preserve`
+
+| | `ignore` | `preserve` |
+| ---------------------- | ------------------------------------------------ | ------------------------------------------------ |
+| Parses the content | No — treated as raw text | Yes — parsed as valid language syntax |
+| Validates the content | No | Yes |
+| Use when content is | Not valid syntax in the current language | Valid syntax you want to keep formatted as-is |
+| Works in CSS | Yes | No |
+| Works in JavaScript | Yes | Yes |
+| Works in HTML | Yes | Yes |
+
+<Tip>
+  When in doubt, start with `preserve`. If the beautifier reports errors or corrupts the section, switch to `ignore`.
+</Tip>

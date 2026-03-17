@@ -1,0 +1,150 @@
+---
+title: "CLI"
+description: "Use the js-beautify, css-beautify, and html-beautify command-line tools to format files from your terminal."
+keywords: ["cli", "command line", "terminal", "js-beautify", "css-beautify", "html-beautify"]
+---
+
+## Installation
+
+Install `js-beautify` globally to make the CLI commands available on your system:
+
+<CodeGroup>
+
+```bash npm
+npm install -g js-beautify
+```
+
+```bash yarn
+yarn global add js-beautify
+```
+
+</CodeGroup>
+
+This installs three executables: `js-beautify`, `css-beautify`, and `html-beautify`.
+
+## The three commands
+
+| Command | Beautifies |
+| --- | --- |
+| `js-beautify` | JavaScript (default) or CSS/HTML with `--type` |
+| `css-beautify` | CSS |
+| `html-beautify` | HTML |
+
+`css-beautify` and `html-beautify` are convenience aliases. You can also use `js-beautify --type css` and `js-beautify --type html` to achieve the same result.
+
+## Basic usage
+
+```bash
+# Beautify a JavaScript file (output to stdout)
+js-beautify foo.js
+
+# Beautify a CSS file (output to stdout)
+css-beautify styles.css
+
+# Beautify an HTML file (output to stdout)
+html-beautify index.html
+```
+
+By default, beautified output is written to `stdout`. Use `-r` or `-o` to write to a file instead.
+
+## Common examples
+
+```bash
+# Write beautified output back to the same file
+js-beautify --replace foo.js
+
+# Write beautified output to a new file
+js-beautify foo.js --outfile foo.pretty.js
+
+# Read from stdin and write to stdout
+cat foo.js | js-beautify -
+
+# Beautify CSS using the js-beautify command and --type flag
+js-beautify --type css styles.css
+
+# Beautify HTML using the js-beautify command and --type flag
+js-beautify --type html index.html
+
+# Set indentation to 2 spaces
+js-beautify --indent-size 2 foo.js
+
+# Indent with tabs
+js-beautify --indent-with-tabs foo.js
+
+# Suppress logging output
+js-beautify --quiet foo.js
+```
+
+## Reading from stdin
+
+Pass `-` as the filename to read from stdin:
+
+```bash
+echo 'function foo(){return 1;}' | js-beautify -
+```
+
+This is useful for piping output from other tools.
+
+## CLI flags
+
+### File control flags
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `-f`, `--file` | Input file(s). Pass `-` for stdin. | — |
+| `-r`, `--replace` | Write output in-place, replacing the input file. | `false` |
+| `-o`, `--outfile` | Write output to a file instead of stdout. | stdout |
+| `--config` | Path to a JSON config file. | — |
+| `--type` | Select beautifier type: `js`, `css`, or `html`. Does not filter files; only selects which beautifier to run. | `js` |
+| `-q`, `--quiet` | Suppress logging to stdout. | `false` |
+| `-h`, `--help` | Show help. | — |
+| `-v`, `--version` | Show the installed version. | — |
+
+### Beautifier options
+
+These flags control the formatting behaviour and are available for all three commands. CSS and HTML have a smaller subset.
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `-s`, `--indent-size` | Number of spaces per indentation level. | `4` |
+| `-c`, `--indent-char` | Character used for indentation. | `" "` |
+| `-t`, `--indent-with-tabs` | Indent with tab characters. Overrides `-s` and `-c`. | `false` |
+| `-e`, `--eol` | Line terminator character(s). | First newline in file, otherwise `"\n"` |
+| `-n`, `--end-with-newline` | End output with a newline. | `false` |
+| `--editorconfig` | Read indentation settings from `.editorconfig`. | `false` |
+| `-l`, `--indent-level` | Initial indentation level. | `0` |
+| `-p`, `--preserve-newlines` | Preserve existing line breaks. Use `--no-preserve-newlines` to disable. | `true` |
+| `-m`, `--max-preserve-newlines` | Maximum consecutive line breaks to preserve in one chunk. | `10` |
+| `-P`, `--space-in-paren` | Add padding spaces inside parentheses: `f( a, b )`. | `false` |
+| `-E`, `--space-in-empty-paren` | Add a single space inside empty parentheses: `f( )`. | `false` |
+| `-j`, `--jslint-happy` | Enable jslint-stricter mode. | `false` |
+| `-a`, `--space-after-anon-function` | Add a space before an anonymous function's parentheses: `function ()`. | `false` |
+| `--space-after-named-function` | Add a space before a named function's parentheses: `function example ()`. | `false` |
+| `-b`, `--brace-style` | Brace style: `collapse`, `expand`, `end-expand`, `none`. Append `,preserve-inline` to any value. | `collapse,preserve-inline` |
+| `-u`, `--unindent-chained-methods` | Do not indent chained method calls. | `false` |
+| `-B`, `--break-chained-methods` | Break chained method calls onto separate lines. | `false` |
+| `-k`, `--keep-array-indentation` | Preserve array indentation. | `false` |
+| `-x`, `--unescape-strings` | Decode printable characters encoded in `\xNN` notation. | `false` |
+| `-w`, `--wrap-line-length` | Wrap lines that exceed N characters. `0` disables wrapping. | `0` |
+| `-X`, `--e4x` | Pass E4X XML literals through untouched. | `false` |
+| `-C`, `--comma-first` | Place commas at the beginning of new lines instead of the end. | `false` |
+| `-O`, `--operator-position` | Set operator position: `before-newline`, `after-newline`, or `preserve-newline`. | `before-newline` |
+| `--indent-empty-lines` | Preserve indentation on empty lines. | `false` |
+| `--templating` | Templating languages to recognise: `auto`, `django`, `erb`, `handlebars`, `php`, `smarty`, `angular`. | `auto` |
+| `--good-stuff` | Warm the cockles of Crockford's heart. | `false` |
+
+<Note>
+  The `--type` flag selects which beautifier runs — it does **not** filter which files are processed. If you pass `--type css` with a `.js` file, the CSS beautifier runs against that file.
+</Note>
+
+## Configuration file
+
+You can store options in a `.jsbeautifyrc` JSON file at any level of the filesystem above your working directory, or point to a specific file with `--config`:
+
+```bash
+js-beautify --config path/to/my-config.json foo.js
+```
+
+You can also set options via `jsbeautify_`-prefixed environment variables. For example, setting `JSBEAUTIFY_INDENT_SIZE=2` is equivalent to passing `--indent-size 2`. Configuration sources are applied in this priority order (highest first): environment variables, `--config` file, `.jsbeautifyrc`.
+
+For more details on configuration loading and language-specific overrides, see [Configuration options](/configuration/options).

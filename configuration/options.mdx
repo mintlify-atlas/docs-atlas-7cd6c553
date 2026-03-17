@@ -1,0 +1,308 @@
+---
+title: 'Options reference'
+description: 'Complete reference for all js-beautify configuration options for JavaScript, CSS, and HTML.'
+keywords: ['js-beautify', 'options', 'configuration', 'indent', 'brace style', 'wrap']
+---
+
+js-beautify exposes options for each of the three supported languages. Options are set using the same names whether you pass them via the CLI, an options object in the API, a `.jsbeautifyrc` file, or environment variables — just replace dashes with underscores for the programmatic forms.
+
+<Tabs>
+  <Tab title="JavaScript">
+
+    ## Common options
+
+    These options are shared across all three beautifiers but are documented here in the context of the JavaScript beautifier.
+
+    <ParamField body="indent_size" type="number" default="4">
+      Number of spaces per indentation level. Overridden by `indent_with_tabs`.
+    </ParamField>
+
+    <ParamField body="indent_char" type="string" default='" "'>
+      Character used for indentation. Defaults to a single space. Set automatically to `\t` when `indent_with_tabs` is `true`.
+    </ParamField>
+
+    <ParamField body="indent_with_tabs" type="boolean" default="false">
+      Indent with tabs instead of spaces. When `true`, sets `indent_char` to `\t`. Overrides `indent_size` and `indent_char`.
+    </ParamField>
+
+    <ParamField body="eol" type="string" default='"auto"'>
+      End-of-line character sequence. Defaults to `"auto"`, which uses the first newline found in the file, or `\n` if none is found. Accepts `"\n"`, `"\r\n"`, or `"\r"`.
+    </ParamField>
+
+    <ParamField body="end_with_newline" type="boolean" default="false">
+      Ensure the output ends with a newline character.
+    </ParamField>
+
+    <ParamField body="indent_level" type="number" default="0">
+      Initial indentation level applied to all output lines.
+    </ParamField>
+
+    <ParamField body="indent_empty_lines" type="boolean" default="false">
+      Preserve indentation on lines that contain only whitespace.
+    </ParamField>
+
+    <ParamField body="templating" type="string[]" default='["auto"]'>
+      List of templating languages to recognize and preserve. Valid values: `auto`, `none`, `angular`, `django`, `erb`, `handlebars`, `php`, `smarty`. When `auto`, no templating syntax is recognized in JavaScript. Pass as a comma-separated string or array.
+    </ParamField>
+
+    ## Newline preservation
+
+    <ParamField body="preserve_newlines" type="boolean" default="true">
+      Preserve existing blank lines in the source. Disable with `--no-preserve-newlines` on the CLI.
+    </ParamField>
+
+    <ParamField body="max_preserve_newlines" type="number" default="10">
+      Maximum number of consecutive blank lines to preserve. Has no effect when `preserve_newlines` is `false`.
+    </ParamField>
+
+    ## Spacing
+
+    <ParamField body="space_in_paren" type="boolean" default="false">
+      Add a space inside function call parentheses: `f( a, b )` instead of `f(a, b)`.
+    </ParamField>
+
+    <ParamField body="space_in_empty_paren" type="boolean" default="false">
+      Add a single space inside empty parentheses: `f( )` instead of `f()`.
+    </ParamField>
+
+    <ParamField body="jslint_happy" type="boolean" default="false">
+      Enable jslint-stricter formatting mode. Also forces `space_after_anon_function` to `true`.
+    </ParamField>
+
+    <ParamField body="space_after_anon_function" type="boolean" default="false">
+      Add a space before the parentheses of anonymous functions: `function ()` instead of `function()`.
+    </ParamField>
+
+    <ParamField body="space_after_named_function" type="boolean" default="false">
+      Add a space before the parentheses of named functions: `function example ()` instead of `function example()`.
+    </ParamField>
+
+    <ParamField body="space_before_conditional" type="boolean" default="true">
+      Add a space before conditional statements. Not exposed via the CLI.
+    </ParamField>
+
+    ## Braces
+
+    <ParamField body="brace_style" type="string" default='"collapse"'>
+      Controls brace placement. Accepts one of the following base values, optionally combined with `preserve-inline` using a comma:
+
+      - `collapse` — Put braces on the same line as control statements (default).
+      - `expand` — Put braces on their own line.
+      - `end-expand` — Put the closing brace on its own line.
+      - `none` — Do not modify brace placement.
+
+      Append `,preserve-inline` to keep blocks that fit on a single line collapsed regardless of the base style, e.g. `"collapse,preserve-inline"`.
+    </ParamField>
+
+    ## Chained methods
+
+    <ParamField body="unindent_chained_methods" type="boolean" default="false">
+      Do not increase indentation for chained method calls.
+    </ParamField>
+
+    <ParamField body="break_chained_methods" type="boolean" default="false">
+      Place each chained method call on a new line.
+    </ParamField>
+
+    ## Arrays and strings
+
+    <ParamField body="keep_array_indentation" type="boolean" default="false">
+      Preserve the original indentation of array elements.
+    </ParamField>
+
+    <ParamField body="unescape_strings" type="boolean" default="false">
+      Decode printable ASCII characters that are encoded as `\xNN` escape sequences.
+    </ParamField>
+
+    ## Wrapping
+
+    <ParamField body="wrap_line_length" type="number" default="0">
+      Wrap lines that exceed this character count. `0` disables wrapping.
+    </ParamField>
+
+    ## Commas and operators
+
+    <ParamField body="comma_first" type="boolean" default="false">
+      Place commas at the beginning of new lines rather than at the end.
+    </ParamField>
+
+    <ParamField body="operator_position" type="string" default='"before-newline"'>
+      Where to place binary operators when a line is broken. Accepts `before-newline`, `after-newline`, or `preserve-newline`.
+    </ParamField>
+
+    ## Miscellaneous
+
+    <ParamField body="e4x" type="boolean" default="false">
+      Pass E4X XML literals through the beautifier untouched.
+    </ParamField>
+
+    <ParamField body="eval_code" type="boolean" default="false">
+      Attempt to beautify code inside `eval()` calls. Not exposed via the CLI.
+    </ParamField>
+
+  </Tab>
+  <Tab title="CSS">
+
+    ## Common options
+
+    <ParamField body="indent_size" type="number" default="4">
+      Number of spaces per indentation level.
+    </ParamField>
+
+    <ParamField body="indent_char" type="string" default='" "'>
+      Character used for indentation.
+    </ParamField>
+
+    <ParamField body="indent_with_tabs" type="boolean" default="false">
+      Indent with tabs instead of spaces.
+    </ParamField>
+
+    <ParamField body="eol" type="string" default='"auto"'>
+      End-of-line character sequence.
+    </ParamField>
+
+    <ParamField body="end_with_newline" type="boolean" default="false">
+      Ensure the output ends with a newline character.
+    </ParamField>
+
+    <ParamField body="indent_empty_lines" type="boolean" default="false">
+      Preserve indentation on lines that contain only whitespace.
+    </ParamField>
+
+    ## Braces
+
+    <ParamField body="brace_style" type="string" default='"collapse"'>
+      Controls brace placement. Accepts `collapse` (braces on the same line as selectors) or `expand` (braces on their own line). Other values default to `collapse`.
+    </ParamField>
+
+    ## Selectors and rules
+
+    <ParamField body="selector_separator_newline" type="boolean" default="true">
+      Place each selector in a multi-selector rule on its own line.
+    </ParamField>
+
+    <ParamField body="newline_between_rules" type="boolean" default="true">
+      Insert a blank line between CSS rules.
+    </ParamField>
+
+    <ParamField body="space_around_combinator" type="boolean" default="false">
+      Add spaces around CSS combinators (e.g. `div > p` instead of `div>p`). Also settable as the deprecated `space_around_selector_separator`.
+    </ParamField>
+
+  </Tab>
+  <Tab title="HTML">
+
+    ## Common options
+
+    <ParamField body="indent_size" type="number" default="4">
+      Number of spaces per indentation level.
+    </ParamField>
+
+    <ParamField body="indent_char" type="string" default='" "'>
+      Character used for indentation.
+    </ParamField>
+
+    <ParamField body="indent_with_tabs" type="boolean" default="false">
+      Indent with tabs instead of spaces.
+    </ParamField>
+
+    <ParamField body="eol" type="string" default='"auto"'>
+      End-of-line character sequence.
+    </ParamField>
+
+    <ParamField body="end_with_newline" type="boolean" default="false">
+      Ensure the output ends with a newline character.
+    </ParamField>
+
+    <ParamField body="indent_empty_lines" type="boolean" default="false">
+      Preserve indentation on lines that contain only whitespace.
+    </ParamField>
+
+    <ParamField body="templating" type="string[]" default='["auto"]'>
+      List of templating languages to recognize and preserve. When `auto`, all supported templating languages except Angular are recognized in HTML. Accepts `auto`, `none`, `angular`, `django`, `erb`, `handlebars`, `php`, `smarty`.
+    </ParamField>
+
+    ## Newline preservation
+
+    <ParamField body="preserve_newlines" type="boolean" default="true">
+      Preserve existing blank lines in the source.
+    </ParamField>
+
+    <ParamField body="max_preserve_newlines" type="number" default="10">
+      Maximum number of consecutive blank lines to preserve.
+    </ParamField>
+
+    ## Indentation
+
+    <ParamField body="indent_inner_html" type="boolean" default="false">
+      Indent the contents of `<head>` and `<body>` tags.
+    </ParamField>
+
+    <ParamField body="indent_scripts" type="string" default='"normal"'>
+      Controls indentation of content inside `<script>` tags. Accepts `normal`, `keep`, or `separate`.
+    </ParamField>
+
+    <ParamField body="editorconfig" type="boolean" default="false">
+      Read `.editorconfig` files and apply matching settings. See [EditorConfig](/configuration/editorconfig) for the full mapping.
+    </ParamField>
+
+    ## Braces
+
+    <ParamField body="brace_style" type="string" default='"collapse"'>
+      Controls brace placement for inline script and style blocks. Accepts `collapse`, `collapse-preserve-inline`, `expand`, `end-expand`, or `none`.
+    </ParamField>
+
+    ## Attribute wrapping
+
+    <ParamField body="wrap_line_length" type="number" default="250">
+      Wrap lines that exceed this character count. `0` disables wrapping.
+    </ParamField>
+
+    <ParamField body="wrap_attributes" type="string" default='"auto"'>
+      Controls how tag attributes are wrapped onto new lines. Accepts:
+
+      - `auto` — Wrap only when `wrap_line_length` is exceeded.
+      - `force` — Wrap each attribute (except the first) onto its own line.
+      - `force-aligned` — Wrap and align attributes after the tag name.
+      - `force-expand-multiline` — Wrap all attributes when there is more than one.
+      - `aligned-multiple` — Align multiple attributes per line when possible.
+      - `preserve` — Preserve existing attribute wrapping.
+      - `preserve-aligned` — Preserve wrapping and align to the first attribute.
+    </ParamField>
+
+    <ParamField body="wrap_attributes_min_attrs" type="number" default="2">
+      Minimum number of attributes required to trigger force-wrap modes.
+    </ParamField>
+
+    <ParamField body="wrap_attributes_indent_size" type="number" default="indent_size">
+      Number of characters to indent wrapped attributes. Defaults to the value of `indent_size`. Ignored when `wrap_attributes` is `aligned` or `force-aligned`.
+    </ParamField>
+
+    ## Tag handling
+
+    <ParamField body="inline" type="string[]">
+      List of tag names to treat as inline elements. Defaults to the standard HTML inline elements (`a`, `abbr`, `b`, `br`, `code`, `em`, `i`, `img`, `input`, `span`, `strong`, and others).
+    </ParamField>
+
+    <ParamField body="inline_custom_elements" type="boolean" default="true">
+      Treat custom elements (tags containing a hyphen) as inline elements.
+    </ParamField>
+
+    <ParamField body="unformatted" type="string[]" default="[]">
+      List of tag names whose opening/closing tags and content should not be reformatted. Defaults to the inline tag list.
+    </ParamField>
+
+    <ParamField body="content_unformatted" type="string[]" default='["pre", "textarea"]'>
+      List of tag names whose inner content should not be reformatted, but whose tags themselves will be.
+    </ParamField>
+
+    <ParamField body="extra_liners" type="string[]" default='["head", "body", "/html"]'>
+      List of tag names that should have an extra blank line inserted before them.
+    </ParamField>
+
+    <ParamField body="unformatted_content_delimiter" type="string" default='""'>
+      String delimiter used to keep a block of text content together without reformatting.
+    </ParamField>
+
+  </Tab>
+</Tabs>

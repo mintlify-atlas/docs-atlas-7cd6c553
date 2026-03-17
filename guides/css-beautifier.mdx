@@ -1,0 +1,231 @@
+---
+title: "CSS beautifier"
+description: "Format CSS with beautify.css(). Options for indentation, brace style, selector separators, and rule spacing."
+keywords: ["css", "beautifier", "css-beautify", "indent", "brace-style", "selector"]
+---
+
+The CSS beautifier reformats CSS source code. It is simpler in scope than the JavaScript beautifier and has a focused set of options.
+
+## Function signature
+
+```javascript
+beautify.css(code, options)
+```
+
+| Parameter | Type | Description |
+| --------- | ------ | ----------------------------------------- |
+| `code` | string | The CSS source code to beautify. |
+| `options` | object | Optional. An object containing any of the options described below. |
+
+**Returns:** A formatted string.
+
+```javascript
+import beautify from 'js-beautify';
+
+const uglyCss = 'a{color:red;background:blue}';
+const result = beautify.css(uglyCss, { indent_size: 2 });
+// a {
+//   color: red;
+//   background: blue
+// }
+```
+
+## CLI command
+
+When installed globally, use the `css-beautify` command:
+
+```bash
+css-beautify styles.css
+
+# Write output in-place
+css-beautify --replace styles.css
+
+# Specify indentation
+css-beautify --indent-size 2 styles.css
+```
+
+You can also use `js-beautify --css` as an equivalent.
+
+---
+
+## Indentation
+
+### `indent_size`
+
+**Default:** `4`
+
+Number of spaces (or size units when using tabs) per indentation level.
+
+```css
+/* indent_size: 2 */
+a {
+  color: red;
+  background: blue;
+}
+```
+
+### `indent_char`
+
+**Default:** `" "` (space)
+
+The character used for each indentation unit.
+
+### `indent_with_tabs`
+
+**Default:** `false`
+
+When `true`, indentation uses tab characters and overrides `indent_char`.
+
+```bash
+css-beautify --indent-with-tabs styles.css
+```
+
+### `indent_empty_lines`
+
+**Default:** `false`
+
+When `true`, empty lines inside rules retain surrounding indentation whitespace rather than being output as completely blank lines.
+
+---
+
+## Line endings
+
+### `eol`
+
+**Default:** `"\n"`
+
+The line-ending character(s) to use in the output. Accepts `"\n"` (LF), `"\r\n"` (CRLF), or `"\r"` (CR).
+
+### `end_with_newline`
+
+**Default:** `false`
+
+When `true`, appends a single newline character at the end of the output.
+
+---
+
+## Brace style
+
+The `brace_style` option controls how opening curly braces are placed relative to their selector. CSS supports two values.
+
+<Tabs>
+  <Tab title="collapse (default)">
+    The opening brace stays on the same line as the selector.
+
+    ```css
+    /* Before */
+    a{color:red;background:blue}
+
+    /* After: brace_style: 'collapse' */
+    a {
+        color: red;
+        background: blue
+    }
+    ```
+  </Tab>
+  <Tab title="expand">
+    The opening brace is placed on its own line.
+
+    ```css
+    /* After: brace_style: 'expand' */
+    a
+    {
+        color: red;
+        background: blue
+    }
+    ```
+  </Tab>
+</Tabs>
+
+```javascript
+beautify.css('a{color:red}', { brace_style: 'expand' });
+```
+
+---
+
+## Selector formatting
+
+### `selector_separator_newline`
+
+**Default:** `true`
+
+When `true`, multiple selectors in the same rule are placed on separate lines. When `false`, they are separated by a space on the same line.
+
+```css
+/* Before */
+h1,h2,h3{color:red}
+
+/* selector_separator_newline: true (default) */
+h1,
+h2,
+h3 {
+    color: red
+}
+
+/* selector_separator_newline: false */
+h1, h2, h3 {
+    color: red
+}
+```
+
+---
+
+## Rule spacing
+
+### `newline_between_rules`
+
+**Default:** `true`
+
+When `true`, a blank line is added between each CSS rule block. When `false`, rules are output consecutively with no extra blank line.
+
+```css
+/* Before */
+a{color:red}b{color:blue}
+
+/* newline_between_rules: true (default) */
+a {
+    color: red
+}
+
+b {
+    color: blue
+}
+
+/* newline_between_rules: false */
+a {
+    color: red
+}
+b {
+    color: blue
+}
+```
+
+---
+
+## Complete example
+
+```javascript
+import beautify from 'js-beautify';
+
+const input = 'h1,h2{color:red;font-size:2em}p{margin:0;padding:0}';
+
+const output = beautify.css(input, {
+  indent_size: 2,
+  brace_style: 'collapse',
+  selector_separator_newline: true,
+  newline_between_rules: true,
+  end_with_newline: true
+});
+
+console.log(output);
+// h1,
+// h2 {
+//   color: red;
+//   font-size: 2em
+// }
+//
+// p {
+//   margin: 0;
+//   padding: 0
+// }
+```

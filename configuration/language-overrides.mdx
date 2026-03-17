@@ -1,0 +1,135 @@
+---
+title: 'Language overrides'
+description: 'How to apply different settings per language using inheritance and override keys in js-beautify configuration.'
+keywords: ['js-beautify', 'language overrides', 'per-language config', 'indent size', 'inheritance']
+---
+
+js-beautify uses a shallow settings tree where top-level options are inherited by all three beautifiers (JS, CSS, HTML), but can be selectively overridden per language. This works both when passing options directly to the API and when using a `.jsbeautifyrc` config file (JavaScript only).
+
+## How inheritance works
+
+Any option set at the top level of your configuration acts as the default for all languages. You can then override specific options for individual languages by placing them under the `js`, `css`, or `html` keys.
+
+```json
+{
+    "indent_size": 4,
+    "js": { ... },
+    "css": { ... },
+    "html": { ... }
+}
+```
+
+When js-beautify runs against a JavaScript file, it merges the top-level settings with the `js` block. The `js` block values take precedence. The same applies for `css` and `html`.
+
+## Nested overrides for embedded languages
+
+The `html` key supports two nested keys — `js` and `css` — that control how JavaScript and CSS embedded inside HTML files are formatted:
+
+```json
+{
+    "html": {
+        "js": { ... },
+        "css": { ... }
+    }
+}
+```
+
+Settings under `html.js` override the HTML-level settings when formatting `<script>` block contents. Settings under `html.css` do the same for `<style>` block contents.
+
+## Full example
+
+The following example from the js-beautify documentation shows all supported override locations:
+
+```json
+{
+    "indent_size": 4,
+    "html": {
+        "end_with_newline": true,
+        "js": {
+            "indent_size": 2
+        },
+        "css": {
+            "indent_size": 2
+        }
+    },
+    "css": {
+        "indent_size": 1
+    },
+    "js": {
+       "preserve_newlines": true
+    }
+}
+```
+
+Here is what each part of this config does:
+
+| Part | Effect |
+| --- | --- |
+| Top-level `indent_size: 4` | Default indentation for all languages. |
+| `html.end_with_newline: true` | HTML files end with a newline; JS and CSS files do not (they inherit the top-level default of `false`). |
+| `html.js.indent_size: 2` | JavaScript inside `<script>` tags uses 2-space indentation, not 4. |
+| `html.css.indent_size: 2` | CSS inside `<style>` tags uses 2-space indentation, not 4. |
+| `css.indent_size: 1` | Standalone CSS files use 1-space indentation, overriding the top-level `4`. |
+| `js.preserve_newlines: true` | Standalone JavaScript files preserve blank lines. |
+
+## Resulting behavior
+
+- **HTML files**
+  - `indent_size` → `4` (inherited from top level)
+  - `end_with_newline` → `true` (set in `html`)
+- **JavaScript inside HTML** (`<script>` blocks)
+  - `indent_size` → `2` (set in `html.js`)
+  - `end_with_newline` → `true` (inherited from `html`)
+- **CSS inside HTML** (`<style>` blocks)
+  - `indent_size` → `2` (set in `html.css`)
+  - `end_with_newline` → `true` (inherited from `html`)
+- **Standalone CSS files**
+  - `indent_size` → `1` (set in `css`)
+  - `end_with_newline` → `false` (inherited from top level)
+- **Standalone JavaScript files**
+  - `indent_size` → `4` (inherited from top level)
+  - `preserve_newlines` → `true` (set in `js`)
+
+## Supported override locations
+
+| Key | Applies to |
+| --- | --- |
+| Top level | All languages |
+| `js` | Standalone JavaScript files |
+| `css` | Standalone CSS files |
+| `html` | HTML files |
+| `html.js` | JavaScript embedded inside HTML |
+| `html.css` | CSS embedded inside HTML |
+
+<Note>
+  Inheritance and language-specific overrides work when calling the API directly in both the JavaScript and Python implementations. Loading overrides from a `.jsbeautifyrc` config file is supported in the JavaScript implementation only.
+</Note>
+
+## Real-world use case
+
+A common scenario is wanting tighter indentation for HTML and CSS while keeping 4-space indentation for JavaScript:
+
+```json .jsbeautifyrc
+{
+    "indent_size": 4,
+    "css": {
+        "indent_size": 2
+    },
+    "html": {
+        "indent_size": 2,
+        "js": {
+            "indent_size": 4
+        },
+        "css": {
+            "indent_size": 2
+        }
+    }
+}
+```
+
+This results in:
+- Standalone JS: 4 spaces
+- Standalone CSS: 2 spaces
+- HTML: 2 spaces
+- `<script>` inside HTML: 4 spaces (matches standalone JS)
+- `<style>` inside HTML: 2 spaces (matches standalone CSS)

@@ -1,0 +1,192 @@
+---
+title: "Contributing"
+description: "How to contribute to js-beautify"
+---
+
+<Note>
+  **Contributors needed!** Existing maintainers have very limited time to work on this project. It is popular and widely used, but desperately needs contributors who can commit to fixing both user-facing bugs and underlying design issues. Your help is genuinely important.
+</Note>
+
+Contributions of all kinds are welcome — bug reports, feature requests, code fixes, and documentation improvements.
+
+## Getting started
+
+<Steps>
+  <Step title="Find a good first issue">
+    Browse the GitHub issues list and look for issues tagged [**Good first issue**](https://github.com/beautifier/js-beautify/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). These are intentionally scoped to be approachable for new contributors.
+
+    We prefer you file an issue before filing a PR when adding new features, so there is a chance to discuss design details first. For bug fixes, feel free to dive straight in.
+  </Step>
+
+  <Step title="Set up prerequisites">
+    Make sure you have the following tools installed before starting:
+
+    - **bash**
+    - **make**
+    - **Node.js** v16.x or greater (with npm)
+    - **Python** v3.7 or greater (with pip)
+
+    If you run into build issues, chat with maintainers on [Gitter](https://gitter.im/beautifier/js-beautify).
+  </Step>
+
+  <Step title="Clone and install dependencies">
+    ```bash
+    git clone https://github.com/beautifier/js-beautify.git
+    cd js-beautify
+    npm install
+    ```
+
+    To set up the Python environment (requires `virtualenv`):
+
+    ```bash
+    make depends
+    ```
+
+    This installs both Node.js and Python dependencies and confirms the versions in use.
+  </Step>
+
+  <Step title="Make your changes">
+    Familiarize yourself with the folder structure and code style before diving in.
+
+    Make changes to the JavaScript or Python implementation (or both — see [Feature parity](#feature-parity) below).
+
+    While working in the JavaScript implementation:
+
+    ```bash
+    make js        # build and run unit tests
+    make serve     # serve site locally at http://localhost:8080
+    ```
+
+    For a debug (human-readable) version of the beautifier source, open `http://localhost:8080/?debug`.
+
+    While working in the Python implementation:
+
+    ```bash
+    make py        # build and run unit tests
+    ```
+
+    Add tests to `/test/data/*/test.js` to cover your changes. The generated test files are checked into the repository alongside the test data files — include all changed files in your commit.
+  </Step>
+
+  <Step title="Run the full test suite">
+    Before creating a pull request, run the full suite to check both implementations:
+
+    ```bash
+    make           # build both implementations and run all tests
+    make ci        # run after commit, before creating a PR
+    ```
+
+    You can also run each side independently:
+
+    <CodeGroup>
+
+    ```bash JavaScript
+    make jstest
+    ```
+
+    ```bash Python
+    make pytest
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Submit a pull request">
+    - Run `make ci` locally after committing but before creating the pull request. You may open a PR even if this reports errors, but it will not be merged until all errors are fixed.
+    - Include a description of the changes. Include examples of input and expected output where possible.
+    - Pull requests must pass build checks on all platforms before being merged. CI runs on Linux and Windows across multiple versions of Node.js and Python.
+  </Step>
+</Steps>
+
+## Project structure
+
+The repository contains two mostly identical implementations of the beautifiers — a JavaScript implementation and a Python implementation.
+
+| Directory | Contents |
+| --------- | -------- |
+| `js/`     | JavaScript implementation of the beautifiers |
+| `python/` | Python implementation of the beautifiers |
+| `web/`    | Source for [beautifier.io](https://beautifier.io/) |
+| `test/`   | Test data files and support files used to generate implementation-specific test files |
+
+Some files related to specific implementations or platforms are found in the root folder; most root-level files are cross-project tools and configuration.
+
+## Feature parity
+
+<Warning>
+  Any change made to one implementation **must** also be made to the other. This is a hard requirement.
+</Warning>
+
+Every time an exception is made, the project becomes harder to maintain. Both Python and JavaScript are similar enough that porting between them is achievable. If you get stuck, open a pull request and the maintainers can discuss how to move forward.
+
+The HTML beautifier is JavaScript-only and does not have a Python equivalent.
+
+## Code style and linting
+
+Style checks are run as part of `make jstest` and `make pytest`. Run these before submitting:
+
+```bash
+make jstest   # runs style checks and tests for the JavaScript implementation
+make pytest   # runs style checks and tests for the Python implementation
+```
+
+The Python implementation uses [Black](https://black.readthedocs.io/) for formatting, configured in `python/pyproject.toml`.
+
+## Updating documentation
+
+Update documentation as part of your change when relevant. This includes:
+
+- `README.md` — usage examples and option references
+- Internal command-line help strings in the source
+- File-level comments in changed source files
+
+Also check whether your change requires any tooling updates (for example, CDN URLs are updated automatically by release scripts).
+
+## Branches and tags
+
+| Branch / tag | Purpose |
+| ------------ | ------- |
+| `main`       | Primary development branch |
+| `release`    | Holds releases, including built files for Bower and the website |
+| `attic-*`    | Significantly out-of-date branches kept for reference only |
+
+Each release has a tag created in the `release` branch when it is published.
+
+## Code of conduct
+
+This project follows the [Contributor Covenant](http://contributor-covenant.org) Code of Conduct (v1.4). All participants are expected to use welcoming and inclusive language, be respectful of differing viewpoints, and show empathy towards other community members.
+
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project team at **team@beautifier.io**.
+
+## Resources
+
+<CardGroup cols={2}>
+  <Card
+    title="Good first issues"
+    icon="circle-check"
+    href="https://github.com/beautifier/js-beautify/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
+  >
+    Curated list of approachable issues for new contributors
+  </Card>
+  <Card
+    title="CONTRIBUTING.md"
+    icon="file-lines"
+    href="https://github.com/beautifier/js-beautify/blob/main/CONTRIBUTING.md"
+  >
+    Full contributing guidelines on GitHub
+  </Card>
+  <Card
+    title="Open issues"
+    icon="bug"
+    href="https://github.com/beautifier/js-beautify/issues"
+  >
+    Browse all open issues and bug reports
+  </Card>
+  <Card
+    title="Gitter chat"
+    icon="comments"
+    href="https://gitter.im/beautifier/js-beautify"
+  >
+    Chat with maintainers if you're stuck on setup or a build issue
+  </Card>
+</CardGroup>
